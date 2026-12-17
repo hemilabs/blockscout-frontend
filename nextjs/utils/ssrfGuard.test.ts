@@ -69,4 +69,20 @@ describe('guardedLookup', () => {
     });
     expect(error).toBeInstanceOf(SsrfBlockedError);
   });
+
+  // http.Agent calls lookup with { all: true } on Node 22, so this is the path production takes.
+  test('with { all: true } returns the resolved addresses for a public host', async() => {
+    const result = await new Promise<{ err: Error | null; addresses: unknown }>((resolve) => {
+      guardedLookup('8.8.8.8', { all: true }, (err, addresses) => resolve({ err, addresses: addresses as unknown }));
+    });
+    expect(result.err).toBeNull();
+    expect(result.addresses).toEqual([ { address: '8.8.8.8', family: 4 } ]);
+  });
+
+  test('with { all: true } refuses a blocked host', async() => {
+    const error = await new Promise<Error | null>((resolve) => {
+      guardedLookup('127.0.0.1', { all: true }, (err) => resolve(err));
+    });
+    expect(error).toBeInstanceOf(SsrfBlockedError);
+  });
 });

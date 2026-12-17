@@ -39,12 +39,9 @@ export default async function mediaTypeHandler(req: NextApiRequest, res: NextApi
     const url = getQueryParamString(req.query.url);
 
     const end = metrics?.apiRequestDuration.startTimer();
-    // data: URIs are decoded in-process by node-fetch (no network egress, so no SSRF risk); the
-    // public-address guard applies only to real network requests. Without this, inline html/video
-    // NFT animation URLs would be rejected and fall back to the static image.
-    const response = /^data:/i.test(url.trim()) ?
-      await nodeFetch(url, { method: 'HEAD', signal: controller.signal }) :
-      await headPublicUrl(url, controller.signal);
+    // Only http(s) network requests reach here: inline data: URIs are resolved on the client in
+    // getPreliminaryMediaType and never hit this endpoint.
+    const response = await headPublicUrl(url, controller.signal);
     const duration = end?.({ route: '/media-type', code: response.status });
 
     if (response.status !== 200) {
