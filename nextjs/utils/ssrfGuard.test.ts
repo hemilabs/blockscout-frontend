@@ -13,6 +13,8 @@ describe('isBlockedAddress', () => {
     '::',
     'fe80::1',
     'fd00::1',
+    '2001:2::1',
+    '3fff::1',
     '::ffff:127.0.0.1',
     '0:0:0:0:0:ffff:a9fe:a9fe',
     '::ffff:8.8.8.8',
@@ -42,6 +44,8 @@ describe('assertPublicHttpUrl', () => {
     'http://169.254.169.254/latest/meta-data/',
     'http://[::1]:3000/',
     'http://[::ffff:a9fe:a9fe]/',
+    'http://[2001:2::1]/',
+    'http://[3fff::1]/',
     // WHATWG URL parsing normalizes these to 127.0.0.1
     'http://2130706433/',
     'http://0x7f.1/',

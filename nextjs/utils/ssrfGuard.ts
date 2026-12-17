@@ -29,8 +29,10 @@ const BLOCKED_SUBNETS: Array<[ string, number, 'ipv4' | 'ipv6' ]> = [
   [ '64:ff9b::', 96, 'ipv6' ], // NAT64
   [ '64:ff9b:1::', 48, 'ipv6' ], // local-use NAT64
   [ '100::', 64, 'ipv6' ], // discard-only
+  [ '2001:2::', 48, 'ipv6' ], // benchmarking
   [ '2001:db8::', 32, 'ipv6' ], // documentation
   [ '2002::', 16, 'ipv6' ], // 6to4, can embed any IPv4 address
+  [ '3fff::', 20, 'ipv6' ], // documentation
   [ 'fc00::', 7, 'ipv6' ], // unique local
   [ 'fe80::', 10, 'ipv6' ], // link-local
   [ 'fec0::', 10, 'ipv6' ], // site-local (deprecated)
