@@ -2,10 +2,15 @@ import Base64 from 'crypto-js/enc-base64';
 import sha256 from 'crypto-js/sha256';
 import type CspDev from 'csp-dev';
 
+import config from 'configs/app';
 import { connectAdbutler, placeAd } from 'ui/shared/ad/adbutlerScript';
 import { hypeInit } from 'ui/shared/ad/hypeBannerScript';
 
 export function ad(): CspDev.DirectiveDescriptor {
+  if (!config.features.adsBanner.isEnabled && !config.features.adsText.isEnabled) {
+    return {};
+  }
+
   return {
     'connect-src': [
       // coinzilla

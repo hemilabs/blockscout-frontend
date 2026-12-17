@@ -4,8 +4,8 @@
   "private": false,
   "homepage": "https://github.com/hemilabs/blockscout-frontend#readme",
   "engines": {
-    "node": "20.17.0",
-    "npm": "10.8.2"
+    "node": "22.23.5",
+    "npm": "10.9.9"
   },
   "scripts": {
     "dev": "./tools/scripts/dev.sh",
@@ -89,7 +89,7 @@
     "magic-bytes.js": "1.8.0",
     "mixpanel-browser": "^2.47.0",
     "monaco-editor": "^0.34.1",
-    "next": "15.0.7",
+    "next": "15.5.29",
     "nextjs-routes": "^1.0.8",
     "node-fetch": "^3.2.9",
     "papaparse": "^5.3.2",
@@ -181,6 +181,9 @@
   },
   "resolutions": {
     "@types/react": "18.3.12",
-    "@types/react-dom": "18.3.1"
+    "@types/react-dom": "18.3.1",
+    "sha.js": "^2.4.12",
+    "form-data": "^4.0.4",
+    "elliptic": "^6.6.1"
   }
 }

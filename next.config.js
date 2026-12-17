@@ -44,6 +44,11 @@ const moduleExports = {
   redirects,
   headers,
   output: 'standalone',
+  // The app does not use next/image. Disabling the optimizer makes /_next/image return 404, which removes
+  // the image-optimizer attack surface (CVE-2026-44577, CVE-2026-27980, GHSA-2xp9-vwfh-vxw4, GHSA-2464-fhr4-w9xw).
+  images: {
+    unoptimized: true,
+  },
   productionBrowserSourceMaps: true,
   experimental: {
     staleTimes: {
