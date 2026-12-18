@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Get Vault credentials
         id: retrieve-vault-secrets
-        uses: hashicorp/vault-action@v2.4.1
+        uses: hashicorp/vault-action@abba4a3980d0264909f6a0892d7f593b74ce0884 # v2.4.1
         with:
           url: https://vault.k8s.blockscout.com
           role: ci-dev
@@ -33,7 +33,7 @@ jobs:
           secrets: |
             ci/data/dev/github token | WORKFLOW_TRIGGER_TOKEN ;
       - name: Trigger deploy
-        uses: convictional/trigger-workflow-and-wait@v1.6.1
+        uses: convictional/trigger-workflow-and-wait@924e4984551efec603bec665c0663332498c381a # v1.6.1
         with:
           owner: blockscout
           repo: deployment-values
