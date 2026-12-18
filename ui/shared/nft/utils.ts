@@ -1,10 +1,13 @@
 export type MediaType = 'image' | 'video' | 'html';
 
+// https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
 const IMAGE_EXTENSIONS = [
-  '.jpg', 'jpeg',
-  '.png',
+  '.jpg', 'jpeg', '.jfif', '.pjpeg', '.pjp',
+  '.png', '.apng',
+  '.avif',
   '.gif',
   '.svg',
+  '.webp',
 ];
 
 const VIDEO_EXTENSIONS = [
@@ -14,11 +17,23 @@ const VIDEO_EXTENSIONS = [
 ];
 
 export function getPreliminaryMediaType(url: string): MediaType | undefined {
-  if (IMAGE_EXTENSIONS.some((ext) => url.endsWith(ext))) {
+  // Resolve inline data: URIs on the client so they never reach the /media-type server endpoint
+  // (its SSRF guard only allows http(s)). The media type is read from the URI's declared MIME type,
+  // which is trusted over any trailing file extension in the payload (matches upstream ordering,
+  // so e.g. `data:text/html,...x.png` is classified as html, not image).
+  if (url.startsWith('data:image')) {
     return 'image';
   }
 
-  if (url.startsWith('data:image')) {
+  if (url.startsWith('data:video')) {
+    return 'video';
+  }
+
+  if (url.startsWith('data:text/html')) {
+    return 'html';
+  }
+
+  if (IMAGE_EXTENSIONS.some((ext) => url.endsWith(ext))) {
     return 'image';
   }
 
