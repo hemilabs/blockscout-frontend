@@ -16,6 +16,8 @@ describe('getPreliminaryMediaType', () => {
 
   it.each([
     [ 'https://example.com/1.png', 'image' ],
+    [ 'https://example.com/1.webp', 'image' ],
+    [ 'https://example.com/1.avif', 'image' ],
     [ 'https://example.com/1.mp4', 'video' ],
   ])('classifies an http(s) URL by its file extension: %s', (url, expected) => {
     expect(getPreliminaryMediaType(url)).toBe(expected);

@@ -1,10 +1,13 @@
 export type MediaType = 'image' | 'video' | 'html';
 
+// https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
 const IMAGE_EXTENSIONS = [
-  '.jpg', 'jpeg',
-  '.png',
+  '.jpg', 'jpeg', '.jfif', '.pjpeg', '.pjp',
+  '.png', '.apng',
+  '.avif',
   '.gif',
   '.svg',
+  '.webp',
 ];
 
 const VIDEO_EXTENSIONS = [
