@@ -1,3 +1,5 @@
+import dns from 'dns';
+
 import { assertPublicHttpUrl, guardedLookup, isBlockedAddress, SsrfBlockedError } from './ssrfGuard';
 
 describe('isBlockedAddress', () => {
@@ -11,6 +13,8 @@ describe('isBlockedAddress', () => {
     '0.0.0.0',
     '::1',
     '::',
+    '::127.0.0.1',
+    '::7f00:1',
     'fe80::1',
     'fd00::1',
     '2001:2::1',
@@ -84,5 +88,36 @@ describe('guardedLookup', () => {
       guardedLookup('127.0.0.1', { all: true }, (err) => resolve(err));
     });
     expect(error).toBeInstanceOf(SsrfBlockedError);
+  });
+
+  // The non-all overload (callback receives a single address + family) is the fallback path.
+  test('returns a single address and family for a public host without { all: true }', async() => {
+    const result = await new Promise<{ err: Error | null; address: unknown; family: unknown }>((resolve) => {
+      guardedLookup('8.8.8.8', {}, (err, address, family) => resolve({ err, address, family }));
+    });
+    expect(result.err).toBeNull();
+    expect(result.address).toBe('8.8.8.8');
+    expect(result.family).toBe(4);
+  });
+
+  // Anti-rebinding: a multi-answer record that mixes a public and a private address must be refused
+  // (the private one must not be handed to the socket).
+  test('with { all: true } refuses when any of several resolved addresses is private', async() => {
+    const spy = jest.spyOn(dns, 'lookup').mockImplementation(((
+      _hostname: string,
+      _options: unknown,
+      callback: (err: Error | null, addresses: Array<{ address: string; family: number }>) => void,
+    ) => {
+      callback(null, [ { address: '8.8.8.8', family: 4 }, { address: '10.0.0.1', family: 4 } ]);
+    }) as unknown as typeof dns.lookup);
+
+    try {
+      const error = await new Promise<Error | null>((resolve) => {
+        guardedLookup('rebind.example.test', { all: true }, (err) => resolve(err));
+      });
+      expect(error).toBeInstanceOf(SsrfBlockedError);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

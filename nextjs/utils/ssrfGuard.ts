@@ -22,8 +22,7 @@ const BLOCKED_SUBNETS: Array<[ string, number, 'ipv4' | 'ipv6' ]> = [
   [ '203.0.113.0', 24, 'ipv4' ], // documentation
   [ '224.0.0.0', 4, 'ipv4' ], // multicast
   [ '240.0.0.0', 4, 'ipv4' ], // reserved, broadcast
-  [ '::', 128, 'ipv6' ], // unspecified
-  [ '::1', 128, 'ipv6' ], // loopback
+  [ '::', 96, 'ipv6' ], // IPv4-compatible (deprecated), incl. unspecified ::, loopback ::1 and forms like ::127.0.0.1
   // IPv4-mapped addresses (::ffff:0:0/96) are rejected in isBlockedAddress instead: net.BlockList applies
   // such a rule to every plain IPv4 address as well, which would block all of them.
   [ '64:ff9b::', 96, 'ipv6' ], // NAT64
