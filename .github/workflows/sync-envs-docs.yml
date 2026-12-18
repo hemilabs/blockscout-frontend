@@ -10,10 +10,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   name: Checkout repo
-                uses: actions/checkout@v4
+                uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
             -   name: Copy main ENV file to Blockscout Docs repository
-                uses: dmnemec/copy_file_to_another_repo_action@main
+                uses: dmnemec/copy_file_to_another_repo_action@bbebd3da22e4a37d04dca5f782edd5201cb97083 # main
                 env:
                     API_TOKEN_GITHUB: ${{ secrets.GITHIB_BOT_TOKEN }}
                 with:
@@ -27,7 +27,7 @@ jobs:
                     use_rsync: true
 
             -   name: Copy deprecated ENV file to Blockscout Docs repository
-                uses: dmnemec/copy_file_to_another_repo_action@main
+                uses: dmnemec/copy_file_to_another_repo_action@bbebd3da22e4a37d04dca5f782edd5201cb97083 # main
                 env:
                     API_TOKEN_GITHUB: ${{ secrets.GITHIB_BOT_TOKEN }}
                 with:
