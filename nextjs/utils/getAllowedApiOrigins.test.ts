@@ -2,7 +2,7 @@ import getAllowedApiOrigins from './getAllowedApiOrigins';
 
 jest.mock('configs/app', () => ({
   __esModule: true,
-  default: {
+  'default': {
     api: { endpoint: 'https://core.example.com' },
     features: {
       stats: { api: { endpoint: 'https://stats.example.com:8443' } },
