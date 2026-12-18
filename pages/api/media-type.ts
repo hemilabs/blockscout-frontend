@@ -8,7 +8,10 @@ import metrics from 'lib/monitoring/metrics';
 import getQueryParamString from 'lib/router/getQueryParamString';
 
 const TIMEOUT_MS = 10_000;
-const MAX_REDIRECTS = 3;
+// Legitimate media often sits behind several hops (link shortener -> canonical host -> regional
+// CDN -> signed object URL, or chained IPFS gateways), so allow a generous budget. Each hop is
+// still re-validated against the SSRF guard below, so a larger budget carries no SSRF risk.
+const MAX_REDIRECTS = 10;
 const REDIRECT_STATUSES = [ 301, 302, 303, 307, 308 ];
 
 // The URL comes from the client (ultimately from NFT metadata, which anyone can set), so every hop
